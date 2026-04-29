@@ -1,0 +1,38 @@
+groups:
+  - name: vidom-alerts
+    rules:
+      - alert: VidomApiHighErrorRate
+        expr: |
+          (
+            sum(rate(vidom_http_requests_total{status_code=~"5.."}[5m]))
+            /
+            clamp_min(sum(rate(vidom_http_requests_total[5m])), 0.001)
+          ) > 0.05
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Vidom API high error rate"
+          description: "5xx ratio is above 5% for 10 minutes."
+
+      - alert: VidomSlowApiP95
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum(rate(vidom_http_request_duration_seconds_bucket[5m])) by (le)
+          ) > 1.5
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Vidom API latency high"
+          description: "P95 API latency is above 1.5s for 10 minutes."
+
+      - alert: VidomJobFailures
+        expr: sum(rate(vidom_jobs_processed_total{status="failed"}[10m])) > 0
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Vidom job failures detected"
+          description: "At least one job failed during the last 10 minutes."

@@ -1,0 +1,149 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #101826;
+  color: #e4e9f2;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.card {
+  border: 1px solid #2d3a52;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  background: #172338;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.nav-btn {
+  background: #24395f;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.nav-btn.active {
+  background: #2e7df7;
+}
+
+button {
+  background: #2e7df7;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+input,
+select {
+  background: #0f1a2d;
+  color: #d7def0;
+  border: 1px solid #2d3a52;
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.json {
+  background: #0f1a2d;
+  border: 1px solid #2d3a52;
+  border-radius: 6px;
+  padding: 12px;
+  overflow: auto;
+}
+
+.logs {
+  max-height: 280px;
+  overflow: auto;
+  border: 1px solid #2d3a52;
+  padding: 8px;
+  border-radius: 6px;
+  background: #0f1a2d;
+}
+
+.muted {
+  color: #9aa9c3;
+}
+
+.phase-card {
+  margin-top: 12px;
+}
+
+.phase-grid {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.phase-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.phase-node {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #2d3a52;
+  font-size: 12px;
+}
+
+.phase-node.done {
+  background: #1f5d33;
+  border-color: #2f9b56;
+}
+
+.phase-node.current {
+  background: #2e7df7;
+  border-color: #58a0ff;
+}
+
+.phase-node.pending {
+  background: #24395f;
+  border-color: #2d3a52;
+}
+
+.phase-label {
+  text-transform: capitalize;
+}
+
+.sparkline-wrap {
+  margin-bottom: 10px;
+}
+
+.sparkline {
+  display: block;
+}
+
+.spark-bg {
+  fill: #0f1a2d;
+  stroke: #2d3a52;
+}
+
+.spark-line {
+  fill: none;
+  stroke: #58a0ff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

@@ -1,0 +1,9 @@
+{
+  "quality": "max",
+  "zoom": true,
+  "ads": true,
+  "style": "cinematic",
+  "target_resolution": "1920x1080",
+  "bitrate": "15M",
+  "fps": 30
+}

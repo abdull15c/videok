@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vidom.local/schemas/timeline.v3.schema.json",
+  "title": "Timeline v3",
+  "type": "object",
+  "required": ["version", "schema", "project", "clips", "tracks"],
+  "properties": {
+    "version": { "const": 3 },
+    "schema": { "const": "timeline.v3" },
+    "project": {
+      "type": "object",
+      "required": ["source", "duration"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "proxy": { "type": "string" },
+        "duration": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "clips": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "in", "out"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 },
+          "in": { "type": "number", "minimum": 0 },
+          "out": { "type": "number", "minimum": 0 },
+          "filters": { "type": "array", "items": { "type": "string" } },
+          "config": { "type": "object" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "cuts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "from", "to", "type", "duration"],
+        "properties": {
+          "id": { "type": "string" },
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "type": { "type": "string" },
+          "duration": { "type": "number", "minimum": 0 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "tracks": {
+      "type": "object",
+      "required": ["video", "audio", "subtitles", "highlights", "smart_crop"],
+      "properties": {
+        "video": { "type": "array" },
+        "audio": { "type": "array" },
+        "subtitles": { "type": "array" },
+        "highlights": { "type": "array" },
+        "smart_crop": { "type": "array" }
+      },
+      "additionalProperties": true
+    },
+    "chapters": { "type": "array" },
+    "exports": { "type": "array" },
+    "render_plan": { "type": "object" },
+    "analysis": { "type": "object" }
+  },
+  "additionalProperties": true
+}
